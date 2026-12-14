@@ -1,0 +1,85 @@
+{
+  "tagger": {
+    "test_paragraphs": 497,
+    "test_policies": 20,
+    "category_macro_f1": 0.759,
+    "attribute_macro_f1": 0.674,
+    "micro_f1_all_labels": 0.716,
+    "per_category": {
+      "First Party Collection/Use": 0.819,
+      "Third Party Sharing/Collection": 0.764,
+      "User Choice/Control": 0.635,
+      "International and Specific Audiences": 0.863,
+      "Data Security": 0.684,
+      "User Access, Edit and Deletion": 0.758,
+      "Policy Change": 0.875,
+      "Data Retention": 0.511,
+      "Do Not Track": 0.923
+    },
+    "per_attribute": {
+      "Personal Information Type: Contact": 0.791,
+      "Personal Information Type: Location": 0.586,
+      "Personal Information Type: Financial": 0.64,
+      "Personal Information Type: Cookies and tracking elements": 0.878,
+      "Personal Information Type: IP address and device IDs": 0.842,
+      "Personal Information Type: User online activities": 0.632,
+      "Personal Information Type: Demographic": 0.654,
+      "Personal Information Type: Computer information": 0.72,
+      "Purpose: Advertising": 0.843,
+      "Purpose: Marketing": 0.64,
+      "Purpose: Analytics/Research": 0.744,
+      "Purpose: Personalization/Customization": 0.674,
+      "Purpose: Legal requirement": 0.723,
+      "Third Party Entity: Named third party": 0.67,
+      "Third Party Entity: Unnamed third party": 0.714,
+      "Third Party Entity: Other part of company/affiliate": 0.312,
+      "Choice Type: Opt-in": 0.581,
+      "Choice Type: Opt-out link": 0.694,
+      "Choice Type: Opt-out via contacting company": 0.359,
+      "Choice Type: Browser/device privacy controls": 0.811,
+      "Audience Type: Children": 0.833,
+      "Identifiability: Aggregated or anonymized": 0.618,
+      "Access Type: Edit information": 0.644,
+      "Does/Does Not: Does Not": 0.569
+    }
+  },
+  "qa": {
+    "test_questions": 400,
+    "test_policies": 8,
+    "threshold": 0.4,
+    "max_sentences": 5,
+    "cv_f1_on_train": 0.32,
+    "f1_best_annotator": {
+      "model": 0.27,
+      "bm25_top1": 0.17,
+      "bm25_top3": 0.216,
+      "always_no_answer": 0.247
+    },
+    "f1_vs_any_relevant": 0.093,
+    "answerable_questions": 366,
+    "top1_correct": {
+      "model": 0.35,
+      "bm25": 0.309
+    },
+    "top3_contains_answer": {
+      "model": 0.609,
+      "bm25": 0.544
+    },
+    "feature_gain": {
+      "bm25": 3449.0,
+      "bm25_rel": 2758.0,
+      "bm25_rank": 42060.0,
+      "cos_word": 1660.0,
+      "cos_char": 11913.0,
+      "coverage": 3033.0,
+      "overlap": 255.0,
+      "topic_dot": 12701.0,
+      "topic_max": 29605.0,
+      "sent_len": 16961.0,
+      "position": 65398.0,
+      "policy_best_bm25": 54702.0,
+      "policy_best_cos": 50379.0,
+      "cross_terms": 25099.0
+    }
+  }
+}

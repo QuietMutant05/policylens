@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolicyLens · read any privacy policy in seconds · Sahil Kulhari</title>
+<meta name="description" content="Paste any privacy policy and get a one-screen privacy label with the exact sentence behind every line, risk flags, and answers to your questions.">
+<link rel="stylesheet" href="/static/macui.css">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2340c8e0'/%3E%3Ccircle cx='14' cy='14' r='6' stroke='white' stroke-width='3' fill='none'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<nav class="menubar">
+  <svg class="glyph" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#40c8e0"/><circle cx="14" cy="14" r="6" stroke="#fff" stroke-width="3" fill="none"/><path d="M19 19l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+  <span class="app">PolicyLens</span>
+  <button class="m" data-open="w-about">About</button>
+  <button class="m" data-open="w-how">How it works</button>
+  <button class="m" data-open="w-honest">How accurate is it?</button>
+  <a class="m" href="https://github.com/QuietMutant05/policylens" target="_blank" rel="noopener">GitHub</a>
+  <div class="right"><span id="clock"></span></div>
+</nav>
+
+<main class="desk-wrap">
+  <header class="hero">
+    <div>
+      <h1>Read any privacy policy in seconds.</h1>
+      <p>Paste a policy and get a one-screen privacy label: what they collect, who they share it with, what you can do about it, and the risky parts. Every line shows the sentence it came from, so you can check it yourself.</p>
+    </div>
+    <div class="cta">
+      <button class="btn primary" onclick="document.getElementById('policy').focus()">Paste a policy</button>
+      <button class="btn" data-open="w-how">How it works</button>
+    </div>
+  </header>
+
+  <section class="desk">
+    <article class="w l" id="w-in">
+      <h3><span class="ico" style="background:#40c8e0">✎</span>The policy</h3>
+      <div class="body">
+        <div class="chips" id="samples"></div>
+        <textarea id="policy" class="field" style="flex:1;min-height:180px" maxlength="60000" placeholder="Paste the full privacy policy of any app or website here."></textarea>
+        <div class="spread"><span class="faint" id="wc">0 words</span><button class="btn primary" id="go">Read it for me</button></div>
+        <div class="faint">Analysed in memory and never stored.</div>
+      </div>
+    </article>
+
+    <article class="w l" id="w-label">
+      <h3><span class="ico" style="background:#ff453a">!</span>Privacy label</h3>
+      <div class="body">
+        <div class="verdict" id="verdict">–</div>
+        <div id="flags" class="scroll" style="flex:1"><div class="empty">Pick a sample or paste a policy.</div></div>
+      </div>
+    </article>
+
+    <article class="w s">
+      <h3><span class="ico" style="background:#30b158">◐</span>Good vs risky</h3>
+      <div class="body" id="ringBox" style="align-items:center;flex-direction:row;gap:12px"></div>
+    </article>
+    <article class="w s">
+      <h3><span class="ico" style="background:#ff9f0a">◷</span>Time saved</h3>
+      <div class="body" id="timeBox"></div>
+    </article>
+    <article class="w s">
+      <h3><span class="ico" style="background:#5e5ce6">%</span>Tested on unseen policies</h3>
+      <div class="body" id="accBox"></div>
+    </article>
+
+    <article class="w xl" id="w-sections">
+      <h3><span class="ico" style="background:#0a84ff">▦</span>What's in it</h3>
+      <div class="body">
+        <div class="faint">Tap any line to see the sentence behind it. Grey lines are things the policy says it does <b>not</b> do.</div>
+        <div class="grid" id="sections"></div>
+        <div id="evidence" class="evid" hidden></div>
+      </div>
+    </article>
+
+    <article class="w l" id="w-ask">
+      <h3><span class="ico" style="background:#bf5af2">?</span>Ask the policy</h3>
+      <div class="body">
+        <div class="search"><span>⌕</span><input id="q" maxlength="300" placeholder="Do they sell my data?"></div>
+        <div class="chips" id="qChips"></div>
+        <div id="askOut" class="scroll" style="flex:1"><div class="empty">Ask anything. It points at the exact sentences that answer, or says the policy may not cover it.</div></div>
+      </div>
+    </article>
+
+    <article class="w l">
+      <h3><span class="ico" style="background:#30b158">▤</span>Topics, paragraph by paragraph</h3>
+      <div class="body">
+        <div id="topicBars"></div>
+        <div id="paras" class="scroll" style="flex:1"></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2>Why I built it, and who it's for</h2>
+    <div class="cards">
+      <div class="card"><h4>Why</h4><p>Almost nobody reads privacy policies: they are long, vague and written by lawyers. So people agree to location tracking and ad sharing without knowing. I wanted a tool that reads the policy for you and shows its proof, instead of a summary you have to trust.</p></div>
+      <div class="card"><h4>Who it helps</h4><p>Anyone deciding whether to install an app. Parents checking an app for their kids. Journalists and researchers comparing many policies at once. Companies checking a vendor's policy before sharing customer data with it.</p></div>
+      <div class="card"><h4>Impact</h4><p>A 20-minute read becomes a 10-second label, with every claim linked to its sentence. As a browser extension it could warn people before they sign up, and with India's DPDP Act 2023 it gives compliance teams a fast first pass over vendors' policies.</p></div>
+    </div>
+  </section>
+  <footer class="foot">Built by Sahil Kulhari · Trained on OPP-115 / PolicyQA and PrivacyQA, public datasets of real policies labelled by legal experts · Sample policies are made up · Not legal advice</footer>
+</main>
+
+<div class="veil" id="w-how"><div class="win"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="t">How it works</div></div><div class="wb">
+  <h2>Two small models, and evidence for everything</h2>
+  <ol class="steps">
+    <li><div><b>Split the policy</b> into paragraphs (or groups of three sentences if it has none).</div></li>
+    <li><div><b>Tag each paragraph.</b> A multi-label classifier (TF-IDF words and characters, one logistic regression per label, thresholds tuned per label) marks 9 practice categories and 24 details: which data, why, who receives it, what choices you have, and whether it says it does <i>not</i> do something.</div></li>
+    <li><div><b>Build the label.</b> For each line, the most confident paragraph becomes its evidence. Risk flags (ad sharing, location, cross-site tracking, no deletion rights, no retention period) each need a supporting paragraph, or are raised because the policy is silent.</div></li>
+    <li><div><b>Answer questions.</b> A LightGBM ranker scores every sentence against your question using BM25, word and character similarity, topic agreement between question and sentence, and word pairs learned from expert answers ("delete" matches "erase"). Below a tuned threshold it says the policy may not cover it.</div></li>
+  </ol>
+</div></div></div>
+
+<div class="veil" id="w-honest"><div class="win"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="t">How accurate is it?</div></div><div class="wb">
+  <h2>Measured on policies it never saw</h2>
+  <div id="honestBody"></div>
+  <h4>Where it's weakest</h4>
+  <p>Retention ("how long they keep it") is the hardest category, so a line about it can be wrong; that's why every line shows its evidence. Question answering is hard even for people: expert annotators often disagree on which sentences answer a question.</p>
+</div></div></div>
+
+<div class="veil" id="w-about"><div class="win"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="t">About this project</div></div><div class="wb">
+  <h2>PolicyLens</h2>
+  <p>Built by Sahil Kulhari, B.Tech CSE (AI and ML), Manipal University Jaipur.</p>
+  <p><b>Stack:</b> Python, scikit-learn, LightGBM, FastAPI. No large language model: small, fast models whose every output points at the text behind it.</p>
+  <p><a href="https://github.com/QuietMutant05/policylens" target="_blank" rel="noopener">Source code on GitHub</a></p>
+</div></div></div>
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/macui.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

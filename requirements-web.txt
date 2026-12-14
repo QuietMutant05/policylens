@@ -1,0 +1,8 @@
+# Pinned to the versions the saved model was trained with, so it loads the same everywhere
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+scikit-learn==1.10.0
+lightgbm==4.7.0
+fastapi==0.168.0
+uvicorn==0.56.0
